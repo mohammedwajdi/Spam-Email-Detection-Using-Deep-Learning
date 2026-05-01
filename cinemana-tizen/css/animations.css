@@ -1,0 +1,201 @@
+/* ══════════════════════════════════════════════════════
+   CINEMANA TV — ANIMATIONS
+   Screen transitions and micro-interactions
+   ══════════════════════════════════════════════════════ */
+
+/* ── Screen Transitions ───────────────────────────── */
+.screen {
+    animation-duration: 0.3s;
+    animation-fill-mode: both;
+}
+
+.screen.active {
+    animation-name: screenFadeIn;
+}
+
+@keyframes screenFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ── View Transitions ─────────────────────────────── */
+.view.active {
+    animation: viewSlideIn 0.25s ease both;
+}
+
+@keyframes viewSlideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Video Info ───────────────────────────────────── */
+#screen-video-info:not(.hidden) {
+    animation: overlaySlideUp 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes overlaySlideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Player ───────────────────────────────────────── */
+#screen-player:not(.hidden) {
+    animation: playerFadeIn 0.4s ease both;
+}
+
+@keyframes playerFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ── Slider ───────────────────────────────────────── */
+.slider-info {
+    animation: sliderInfoFade 0.5s ease both;
+}
+
+@keyframes sliderInfoFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Cards ────────────────────────────────────────── */
+.video-card {
+    animation: cardAppear 0.3s ease both;
+}
+
+.content-row:nth-child(1) .video-card { animation-delay: 0.05s; }
+.content-row:nth-child(2) .video-card { animation-delay: 0.1s; }
+.content-row:nth-child(3) .video-card { animation-delay: 0.15s; }
+.content-row:nth-child(4) .video-card { animation-delay: 0.2s; }
+
+@keyframes cardAppear {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Sidebar ──────────────────────────────────────── */
+.nav-item {
+    transition:
+        background-color 0.18s ease,
+        border-right-color 0.18s ease,
+        color 0.18s ease;
+}
+
+/* ── Toast ────────────────────────────────────────── */
+.toast {
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ── Dialog ───────────────────────────────────────── */
+.dialog-overlay:not(.hidden) {
+    animation: dialogFadeIn 0.2s ease both;
+}
+
+.dialog-box {
+    animation: dialogSlideUp 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes dialogFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes dialogSlideUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Loading Spinner ──────────────────────────────── */
+.loading-overlay:not(.hidden) {
+    animation: overlayFade 0.15s ease both;
+}
+
+@keyframes overlayFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ── Progress Bar Fill ────────────────────────────── */
+.loader-fill {
+    animation: loaderExpand 2.5s ease-in-out forwards;
+}
+
+@keyframes loaderExpand {
+    0%   { width: 0%; }
+    60%  { width: 80%; }
+    100% { width: 100%; }
+}
+
+/* ── Pulse for QR Code ────────────────────────────── */
+.qr-placeholder {
+    animation: qrPulse 2s ease-in-out infinite;
+}
+
+@keyframes qrPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(229,9,20,0); }
+    50%       { box-shadow: 0 0 0 8px rgba(229,9,20,0.2); }
+}
+
+/* ── Skip Intro Pulse ─────────────────────────────── */
+.skip-intro-btn:not(.hidden) {
+    animation: skipAppear 0.3s ease both;
+}
+
+@keyframes skipAppear {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Next Episode Slide ───────────────────────────── */
+.next-episode-btn:not(.hidden) {
+    animation: nextEpAppear 0.4s ease both;
+}
+
+@keyframes nextEpAppear {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Keyboard ─────────────────────────────────────── */
+#keyboard-overlay:not(.hidden) .keyboard-container {
+    animation: keyboardSlideUp 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes keyboardSlideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ── Scroll-Based Fade for Rows ───────────────────── */
+.content-row {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* ── Hover Effects (for testing without TV) ───────── */
+@media (hover: hover) {
+    .video-card:hover {
+        transform: scale(1.04);
+        box-shadow: 0 0 0 2px var(--accent), 0 12px 40px rgba(0,0,0,0.7);
+    }
+
+    .nav-item:hover {
+        background: rgba(229,9,20,0.15);
+        color: var(--text-primary);
+    }
+
+    .btn:hover { filter: brightness(1.15); }
+
+    .category-card:hover {
+        transform: scale(1.04) translateY(-3px);
+        box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .settings-item:hover { background: var(--bg-card-hover); }
+    .profile-menu-item:hover { background: var(--bg-card-hover); }
+    .episode-item:hover { border-color: var(--accent); }
+    .picker-item:hover { border-color: var(--accent); background: rgba(229,9,20,0.1); }
+    .key-btn:hover { background: var(--accent); color: white; }
+    .option-btn:hover { border-color: var(--accent); background: rgba(229,9,20,0.1); }
+    .recent-item:hover { border-color: var(--accent); color: white; }
+}

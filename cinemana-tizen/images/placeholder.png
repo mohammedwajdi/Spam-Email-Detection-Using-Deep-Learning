@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">
+  <rect width="300" height="420" fill="#1a1a24"/>
+  <rect x="100" y="140" width="100" height="80" fill="#2d2d3f" rx="8"/>
+  <polygon points="120,160 120,200 165,180" fill="#3d3d50"/>
+  <text x="150" y="280" text-anchor="middle" fill="#555" font-size="14" font-family="Arial">سينمانا</text>
+</svg>

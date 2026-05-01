@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <title>Cinemana TV | سينمانا</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+    <!-- App Container -->
+    <div id="app">
+
+        <!-- Splash Screen -->
+        <div id="screen-splash" class="screen active">
+            <div class="splash-bg"></div>
+            <div class="splash-logo">
+                <div class="logo-text">
+                    <span class="logo-ar">سينمانا</span>
+                    <span class="logo-en">CINEMANA</span>
+                </div>
+                <div class="splash-tagline">عالم الترفيه العربي</div>
+            </div>
+            <div class="splash-loader">
+                <div class="loader-bar"><div class="loader-fill"></div></div>
+            </div>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="screen-login" class="screen">
+            <div class="login-bg"></div>
+            <div class="login-container">
+                <div class="login-logo">
+                    <span class="logo-ar">سينمانا</span>
+                    <span class="logo-en">CINEMANA</span>
+                </div>
+                <div class="login-form" id="login-form">
+                    <h2 class="form-title">تسجيل الدخول</h2>
+                    <div class="input-group">
+                        <label>البريد الإلكتروني</label>
+                        <div class="tv-input focusable" id="input-email" data-nav-id="input-email" tabindex="0">
+                            <span class="input-value" id="email-display">أدخل بريدك الإلكتروني</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>كلمة المرور</label>
+                        <div class="tv-input focusable" id="input-password" data-nav-id="input-password" tabindex="0">
+                            <span class="input-value" id="password-display">أدخل كلمة المرور</span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary focusable" id="btn-login" data-nav-id="btn-login" tabindex="0">
+                            دخول
+                        </button>
+                        <button class="btn btn-secondary focusable" id="btn-signup" data-nav-id="btn-signup" tabindex="0">
+                            إنشاء حساب
+                        </button>
+                        <button class="btn btn-ghost focusable" id="btn-qr-login" data-nav-id="btn-qr-login" tabindex="0">
+                            <span class="icon-qr">⊡</span> دخول بـ QR
+                        </button>
+                    </div>
+                    <div class="forgot-password">
+                        <button class="link-btn focusable" id="btn-forgot" data-nav-id="btn-forgot" tabindex="0">
+                            نسيت كلمة المرور؟
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QR Login Panel -->
+                <div class="qr-panel hidden" id="qr-panel">
+                    <h2>مسح رمز QR للدخول</h2>
+                    <div class="qr-code-container">
+                        <div class="qr-placeholder" id="qr-code-display">
+                            <div class="qr-loading">جاري التحميل...</div>
+                        </div>
+                    </div>
+                    <p class="qr-instructions">افتح تطبيق سينمانا على هاتفك واسح الرمز</p>
+                    <button class="btn btn-ghost focusable" id="btn-back-login" data-nav-id="btn-back-login" tabindex="0">
+                        رجوع
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keyboard Overlay -->
+        <div id="keyboard-overlay" class="hidden">
+            <div class="keyboard-container">
+                <div class="keyboard-input-display">
+                    <span id="keyboard-current-value"></span>
+                    <span class="cursor">|</span>
+                </div>
+                <div class="keyboard-rows" id="keyboard-rows"></div>
+                <div class="keyboard-actions">
+                    <button class="key-btn focusable" data-action="space">مسافة</button>
+                    <button class="key-btn focusable" data-action="backspace">⌫</button>
+                    <button class="key-btn focusable key-done" data-action="done">تأكيد</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App (after login) -->
+        <div id="screen-main" class="screen">
+
+            <!-- Sidebar Navigation -->
+            <nav id="sidebar" class="sidebar">
+                <div class="sidebar-logo">
+                    <span class="logo-ar">سينمانا</span>
+                </div>
+                <ul class="sidebar-menu">
+                    <li class="nav-item focusable active" data-nav-id="nav-home" data-view="home" tabindex="0">
+                        <span class="nav-icon">⌂</span>
+                        <span class="nav-label">الرئيسية</span>
+                    </li>
+                    <li class="nav-item focusable" data-nav-id="nav-movies" data-view="movies" tabindex="0">
+                        <span class="nav-icon">🎬</span>
+                        <span class="nav-label">أفلام</span>
+                    </li>
+                    <li class="nav-item focusable" data-nav-id="nav-series" data-view="series" tabindex="0">
+                        <span class="nav-icon">📺</span>
+                        <span class="nav-label">مسلسلات</span>
+                    </li>
+                    <li class="nav-item focusable" data-nav-id="nav-categories" data-view="categories" tabindex="0">
+                        <span class="nav-icon">☰</span>
+                        <span class="nav-label">التصنيفات</span>
+                    </li>
+                    <li class="nav-item focusable" data-nav-id="nav-search" data-view="search" tabindex="0">
+                        <span class="nav-icon">⌕</span>
+                        <span class="nav-label">بحث</span>
+                    </li>
+                    <li class="nav-item focusable" data-nav-id="nav-watchlater" data-view="watchlater" tabindex="0">
+                        <span class="nav-icon">⊕</span>
+                        <span class="nav-label">مشاهدة لاحقاً</span>
+                    </li>
+                    <li class="nav-item focusable" data-nav-id="nav-downloads" data-view="downloads" tabindex="0">
+                        <span class="nav-icon">↓</span>
+                        <span class="nav-label">التنزيلات</span>
+                    </li>
+                    <li class="nav-item focusable" data-nav-id="nav-settings" data-view="settings" tabindex="0">
+                        <span class="nav-icon">⚙</span>
+                        <span class="nav-label">الإعدادات</span>
+                    </li>
+                    <li class="nav-item focusable" data-nav-id="nav-profile" data-view="profile" tabindex="0">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-label">حسابي</span>
+                    </li>
+                </ul>
+                <div class="sidebar-user-info" id="sidebar-user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-name" id="sidebar-username">مستخدم</div>
+                </div>
+            </nav>
+
+            <!-- Content Area -->
+            <div id="content-area">
+
+                <!-- HOME VIEW -->
+                <div id="view-home" class="view active">
+                    <!-- Hero Slider -->
+                    <div class="hero-slider" id="hero-slider">
+                        <div class="slider-track" id="slider-track">
+                            <!-- Slides injected dynamically -->
+                        </div>
+                        <div class="slider-info" id="slider-info">
+                            <div class="slider-badge" id="slider-badge"></div>
+                            <h1 class="slider-title" id="slider-title"></h1>
+                            <div class="slider-meta" id="slider-meta"></div>
+                            <p class="slider-desc" id="slider-desc"></p>
+                            <div class="slider-actions">
+                                <button class="btn btn-play focusable" id="btn-hero-play" data-nav-id="btn-hero-play" tabindex="0">
+                                    ▶ شاهد الآن
+                                </button>
+                                <button class="btn btn-info focusable" id="btn-hero-info" data-nav-id="btn-hero-info" tabindex="0">
+                                    ℹ التفاصيل
+                                </button>
+                                <button class="btn btn-watchlater focusable" id="btn-hero-watchlater" data-nav-id="btn-hero-watchlater" tabindex="0">
+                                    + مشاهدة لاحقاً
+                                </button>
+                            </div>
+                        </div>
+                        <div class="slider-dots" id="slider-dots"></div>
+                        <div class="slider-gradient"></div>
+                    </div>
+
+                    <!-- Content Rows -->
+                    <div class="content-rows" id="content-rows">
+                        <!-- Rows injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- MOVIES VIEW -->
+                <div id="view-movies" class="view">
+                    <div class="view-header">
+                        <h1>أفلام</h1>
+                        <div class="filter-bar" id="movies-filter-bar">
+                            <button class="filter-btn focusable active" data-filter="all" tabindex="0">الكل</button>
+                            <button class="filter-btn focusable" data-filter="new" tabindex="0">جديد</button>
+                            <button class="filter-btn focusable" data-filter="top" tabindex="0">الأعلى تقييماً</button>
+                        </div>
+                    </div>
+                    <div class="grid-container" id="movies-grid"></div>
+                    <div class="load-more-area">
+                        <button class="btn btn-secondary focusable hidden" id="movies-load-more" tabindex="0">تحميل المزيد</button>
+                    </div>
+                </div>
+
+                <!-- SERIES VIEW -->
+                <div id="view-series" class="view">
+                    <div class="view-header">
+                        <h1>مسلسلات</h1>
+                        <div class="filter-bar" id="series-filter-bar">
+                            <button class="filter-btn focusable active" data-filter="all" tabindex="0">الكل</button>
+                            <button class="filter-btn focusable" data-filter="new" tabindex="0">جديد</button>
+                            <button class="filter-btn focusable" data-filter="top" tabindex="0">الأعلى تقييماً</button>
+                        </div>
+                    </div>
+                    <div class="grid-container" id="series-grid"></div>
+                    <div class="load-more-area">
+                        <button class="btn btn-secondary focusable hidden" id="series-load-more" tabindex="0">تحميل المزيد</button>
+                    </div>
+                </div>
+
+                <!-- CATEGORIES VIEW -->
+                <div id="view-categories" class="view">
+                    <div class="view-header">
+                        <h1>التصنيفات</h1>
+                    </div>
+                    <div class="categories-grid" id="categories-grid"></div>
+                    <!-- Category Content (shown when a category is selected) -->
+                    <div class="category-content hidden" id="category-content">
+                        <div class="back-bar">
+                            <button class="btn btn-ghost focusable" id="btn-back-categories" tabindex="0">← رجوع</button>
+                            <h2 id="category-content-title"></h2>
+                        </div>
+                        <div class="grid-container" id="category-items-grid"></div>
+                    </div>
+                </div>
+
+                <!-- SEARCH VIEW -->
+                <div id="view-search" class="view">
+                    <div class="search-header">
+                        <div class="search-input-wrapper">
+                            <span class="search-icon">⌕</span>
+                            <div class="tv-input focusable" id="search-input-box" data-nav-id="search-input-box" tabindex="0">
+                                <span id="search-query-display">ابحث عن فيلم أو مسلسل...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="search-recent hidden" id="search-recent">
+                        <h3>عمليات البحث الأخيرة</h3>
+                        <div class="recent-list" id="recent-list"></div>
+                    </div>
+                    <div class="search-results hidden" id="search-results">
+                        <h3>نتائج البحث</h3>
+                        <div class="tabs">
+                            <button class="tab-btn focusable active" data-tab="all" tabindex="0">الكل</button>
+                            <button class="tab-btn focusable" data-tab="movies" tabindex="0">أفلام</button>
+                            <button class="tab-btn focusable" data-tab="series" tabindex="0">مسلسلات</button>
+                        </div>
+                        <div class="grid-container" id="search-grid"></div>
+                    </div>
+                    <div class="search-empty hidden" id="search-empty">
+                        <div class="empty-state">
+                            <span class="empty-icon">🔍</span>
+                            <p>لا توجد نتائج لـ "<span id="no-results-query"></span>"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WATCH LATER VIEW -->
+                <div id="view-watchlater" class="view">
+                    <div class="view-header">
+                        <h1>مشاهدة لاحقاً</h1>
+                    </div>
+                    <div class="grid-container" id="watchlater-grid"></div>
+                    <div class="empty-state hidden" id="watchlater-empty">
+                        <span class="empty-icon">⊕</span>
+                        <p>لم تضف أي محتوى بعد</p>
+                        <button class="btn btn-primary focusable" id="btn-browse" tabindex="0">تصفح المحتوى</button>
+                    </div>
+                </div>
+
+                <!-- DOWNLOADS VIEW -->
+                <div id="view-downloads" class="view">
+                    <div class="view-header">
+                        <h1>التنزيلات</h1>
+                    </div>
+                    <div class="grid-container" id="downloads-grid"></div>
+                    <div class="empty-state hidden" id="downloads-empty">
+                        <span class="empty-icon">↓</span>
+                        <p>لا توجد تنزيلات</p>
+                    </div>
+                </div>
+
+                <!-- SETTINGS VIEW -->
+                <div id="view-settings" class="view">
+                    <div class="view-header">
+                        <h1>الإعدادات</h1>
+                    </div>
+                    <div class="settings-container">
+
+                        <div class="settings-section">
+                            <h3 class="section-title">اللغة والمنطقة</h3>
+                            <div class="settings-item focusable" id="setting-language" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name">لغة التطبيق</span>
+                                    <span class="setting-desc">اختر لغة الواجهة</span>
+                                </div>
+                                <div class="setting-value" id="val-language">العربية</div>
+                            </div>
+                            <div class="settings-item focusable" id="setting-content-lang" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name">لغة المحتوى المفضلة</span>
+                                    <span class="setting-desc">اختر اللغة الافتراضية للمحتوى</span>
+                                </div>
+                                <div class="setting-value" id="val-content-lang">العربية</div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3 class="section-title">التشغيل</h3>
+                            <div class="settings-item focusable" id="setting-quality" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name">جودة الفيديو</span>
+                                    <span class="setting-desc">اختر الجودة الافتراضية للتشغيل</span>
+                                </div>
+                                <div class="setting-value" id="val-quality">تلقائي</div>
+                            </div>
+                            <div class="settings-item focusable" id="setting-seek" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name">مدة التخطي</span>
+                                    <span class="setting-desc">مدة التخطي عند الضغط على الأسهم</span>
+                                </div>
+                                <div class="setting-value" id="val-seek">10 ثواني</div>
+                            </div>
+                            <div class="settings-item focusable" id="setting-skip-intro" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name">تخطي المقدمة تلقائياً</span>
+                                    <span class="setting-desc">تخطي مقدمة المسلسلات تلقائياً</span>
+                                </div>
+                                <div class="setting-value setting-toggle" id="val-skip-intro">
+                                    <div class="toggle active" id="toggle-skip-intro"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3 class="section-title">الترجمة</h3>
+                            <div class="settings-item focusable" id="setting-subtitle-font" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name">خط الترجمة</span>
+                                </div>
+                                <div class="setting-value" id="val-subtitle-font">الافتراضي</div>
+                            </div>
+                            <div class="settings-item focusable" id="setting-subtitle-size" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name">حجم خط الترجمة</span>
+                                </div>
+                                <div class="setting-value" id="val-subtitle-size">متوسط</div>
+                            </div>
+                            <div class="settings-item focusable" id="setting-subtitle-color" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name">لون الترجمة</span>
+                                </div>
+                                <div class="setting-value" id="val-subtitle-color">أبيض</div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3 class="section-title">الرقابة الأبوية</h3>
+                            <div class="settings-item focusable" id="setting-parental" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name">مستوى الرقابة الأبوية</span>
+                                </div>
+                                <div class="setting-value" id="val-parental">غير محدد</div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3 class="section-title">الحساب</h3>
+                            <div class="settings-item focusable" id="setting-account" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name">معلومات الحساب</span>
+                                </div>
+                                <span class="setting-arrow">›</span>
+                            </div>
+                            <div class="settings-item focusable" id="setting-logout" tabindex="0">
+                                <div class="setting-info">
+                                    <span class="setting-name logout-text">تسجيل الخروج</span>
+                                </div>
+                                <span class="setting-arrow">›</span>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3 class="section-title">عن التطبيق</h3>
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <span class="setting-name">الإصدار</span>
+                                </div>
+                                <div class="setting-value">4.5.5</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFILE VIEW -->
+                <div id="view-profile" class="view">
+                    <div class="view-header">
+                        <h1>حسابي</h1>
+                    </div>
+                    <div class="profile-container">
+                        <div class="profile-header-card">
+                            <div class="profile-avatar-large">👤</div>
+                            <div class="profile-details">
+                                <h2 id="profile-name">-</h2>
+                                <p id="profile-email">-</p>
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <span class="stat-value" id="stat-watchlater">0</span>
+                                        <span class="stat-label">مشاهدة لاحقاً</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-value" id="stat-downloads">0</span>
+                                        <span class="stat-label">تنزيلات</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-value" id="stat-history">0</span>
+                                        <span class="stat-label">سجل المشاهدة</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-menu">
+                            <div class="profile-menu-item focusable" id="pm-edit" tabindex="0">
+                                <span class="pm-icon">✏️</span>
+                                <span class="pm-label">تعديل الملف الشخصي</span>
+                                <span class="pm-arrow">›</span>
+                            </div>
+                            <div class="profile-menu-item focusable" id="pm-history" tabindex="0">
+                                <span class="pm-icon">🕐</span>
+                                <span class="pm-label">سجل المشاهدة</span>
+                                <span class="pm-arrow">›</span>
+                            </div>
+                            <div class="profile-menu-item focusable" id="pm-lists" tabindex="0">
+                                <span class="pm-icon">📋</span>
+                                <span class="pm-label">قوائمي</span>
+                                <span class="pm-arrow">›</span>
+                            </div>
+                            <div class="profile-menu-item focusable" id="pm-subscriptions" tabindex="0">
+                                <span class="pm-icon">💳</span>
+                                <span class="pm-label">الاشتراكات</span>
+                                <span class="pm-arrow">›</span>
+                            </div>
+                            <div class="profile-menu-item focusable" id="pm-notifications" tabindex="0">
+                                <span class="pm-icon">🔔</span>
+                                <span class="pm-label">الإشعارات</span>
+                                <span class="pm-arrow">›</span>
+                            </div>
+                            <div class="profile-menu-item focusable" id="pm-logout" tabindex="0">
+                                <span class="pm-icon">🚪</span>
+                                <span class="pm-label logout-text">تسجيل الخروج</span>
+                                <span class="pm-arrow">›</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /content-area -->
+        </div><!-- /screen-main -->
+
+        <!-- VIDEO INFO OVERLAY -->
+        <div id="screen-video-info" class="screen overlay hidden">
+            <div class="video-info-backdrop" id="vi-backdrop"></div>
+            <div class="video-info-gradient"></div>
+            <div class="video-info-container">
+                <button class="back-btn focusable" id="vi-back-btn" tabindex="0">← رجوع</button>
+
+                <div class="vi-content">
+                    <div class="vi-poster-col">
+                        <div class="vi-poster" id="vi-poster"></div>
+                        <div class="vi-rating-badge" id="vi-rating-badge"></div>
+                    </div>
+                    <div class="vi-details-col">
+                        <div class="vi-badge" id="vi-badge"></div>
+                        <h1 class="vi-title" id="vi-title"></h1>
+                        <div class="vi-subtitle" id="vi-subtitle-title"></div>
+                        <div class="vi-meta" id="vi-meta">
+                            <span id="vi-year"></span>
+                            <span class="meta-dot">•</span>
+                            <span id="vi-duration"></span>
+                            <span class="meta-dot">•</span>
+                            <span id="vi-category"></span>
+                            <span class="meta-dot">•</span>
+                            <span id="vi-rating"></span>
+                        </div>
+                        <div class="vi-stars" id="vi-stars"></div>
+                        <p class="vi-desc" id="vi-desc"></p>
+
+                        <div class="vi-actions">
+                            <button class="btn btn-play focusable" id="vi-btn-play" tabindex="0">▶ شاهد الآن</button>
+                            <button class="btn btn-trailer focusable" id="vi-btn-trailer" tabindex="0">🎬 المقطع الترويجي</button>
+                            <button class="btn btn-watchlater focusable" id="vi-btn-watchlater" tabindex="0">+ مشاهدة لاحقاً</button>
+                            <button class="btn btn-share focusable" id="vi-btn-share" tabindex="0">↗ مشاركة</button>
+                        </div>
+
+                        <!-- Likes/Dislikes/Views -->
+                        <div class="vi-social" id="vi-social">
+                            <div class="social-item">
+                                <span class="social-icon">👍</span>
+                                <span id="vi-likes">0</span>
+                            </div>
+                            <div class="social-item">
+                                <span class="social-icon">👎</span>
+                                <span id="vi-dislikes">0</span>
+                            </div>
+                            <div class="social-item">
+                                <span class="social-icon">👁</span>
+                                <span id="vi-views">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Tabs: Episodes / Cast / Comments -->
+                        <div class="vi-tabs" id="vi-tabs">
+                            <button class="vi-tab-btn focusable active" data-tab="episodes" tabindex="0">الحلقات</button>
+                            <button class="vi-tab-btn focusable" data-tab="cast" tabindex="0">طاقم العمل</button>
+                            <button class="vi-tab-btn focusable" data-tab="comments" tabindex="0">التعليقات</button>
+                            <button class="vi-tab-btn focusable" data-tab="related" tabindex="0">ذات صلة</button>
+                        </div>
+
+                        <!-- Episodes Panel -->
+                        <div class="vi-panel active" id="panel-episodes">
+                            <div class="season-selector" id="season-selector">
+                                <!-- Season buttons injected -->
+                            </div>
+                            <div class="episodes-list" id="episodes-list">
+                                <!-- Episode items injected -->
+                            </div>
+                        </div>
+
+                        <!-- Cast Panel -->
+                        <div class="vi-panel" id="panel-cast">
+                            <div class="cast-list" id="cast-list">
+                                <!-- Cast items injected -->
+                            </div>
+                        </div>
+
+                        <!-- Comments Panel -->
+                        <div class="vi-panel" id="panel-comments">
+                            <div class="comments-list" id="comments-list">
+                                <!-- Comment items injected -->
+                            </div>
+                        </div>
+
+                        <!-- Related Panel -->
+                        <div class="vi-panel" id="panel-related">
+                            <div class="related-list" id="related-list">
+                                <!-- Related items injected -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIDEO PLAYER SCREEN -->
+        <div id="screen-player" class="screen hidden">
+            <video id="video-player" class="video-element" playsinline></video>
+
+            <!-- Player Controls Overlay -->
+            <div id="player-controls" class="player-controls">
+                <!-- Top Bar -->
+                <div class="player-top-bar">
+                    <button class="player-btn focusable" id="player-back-btn" tabindex="0">← رجوع</button>
+                    <div class="player-title-info">
+                        <h2 id="player-show-title"></h2>
+                        <span id="player-episode-info"></span>
+                    </div>
+                    <div class="player-top-right">
+                        <button class="player-btn focusable" id="player-subtitles-btn" tabindex="0">CC</button>
+                        <button class="player-btn focusable" id="player-quality-btn" tabindex="0">HD</button>
+                        <button class="player-btn focusable" id="player-audio-btn" tabindex="0">🔊</button>
+                    </div>
+                </div>
+
+                <!-- Center Controls -->
+                <div class="player-center-controls">
+                    <button class="player-btn-large focusable" id="player-prev-btn" tabindex="0">⏮</button>
+                    <button class="player-btn-large focusable" id="player-rewind-btn" tabindex="0">⏪ 10</button>
+                    <button class="player-btn-play focusable" id="player-play-btn" tabindex="0">▶</button>
+                    <button class="player-btn-large focusable" id="player-forward-btn" tabindex="0">30 ⏩</button>
+                    <button class="player-btn-large focusable" id="player-next-btn" tabindex="0">⏭</button>
+                </div>
+
+                <!-- Bottom Bar -->
+                <div class="player-bottom-bar">
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar">
+                            <div class="progress-buffered" id="progress-buffered"></div>
+                            <div class="progress-played" id="progress-played"></div>
+                            <div class="progress-handle" id="progress-handle"></div>
+                        </div>
+                    </div>
+                    <div class="player-time-row">
+                        <span id="time-current">00:00</span>
+                        <span class="time-sep">/</span>
+                        <span id="time-total">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Skip Intro Button -->
+                <div class="skip-intro-btn hidden" id="skip-intro-btn">
+                    <button class="btn btn-skip focusable" tabindex="0">تخطي المقدمة →</button>
+                </div>
+
+                <!-- Next Episode Button -->
+                <div class="next-episode-btn hidden" id="next-episode-btn">
+                    <button class="btn btn-next-ep focusable" tabindex="0">الحلقة التالية →</button>
+                </div>
+            </div>
+
+            <!-- Subtitles Display -->
+            <div id="subtitles-display" class="subtitles-display"></div>
+
+            <!-- Quality Picker -->
+            <div id="quality-picker" class="picker-overlay hidden">
+                <h3>جودة الفيديو</h3>
+                <div class="picker-list" id="quality-list"></div>
+            </div>
+
+            <!-- Subtitles Picker -->
+            <div id="subtitles-picker" class="picker-overlay hidden">
+                <h3>الترجمة</h3>
+                <div class="picker-list" id="subtitles-list"></div>
+            </div>
+
+            <!-- Audio Track Picker -->
+            <div id="audio-picker" class="picker-overlay hidden">
+                <h3>المسار الصوتي</h3>
+                <div class="picker-list" id="audio-list"></div>
+            </div>
+        </div>
+
+        <!-- LOADING OVERLAY -->
+        <div id="loading-overlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- TOAST NOTIFICATION -->
+        <div id="toast" class="toast hidden">
+            <span id="toast-message"></span>
+        </div>
+
+        <!-- CONFIRM DIALOG -->
+        <div id="confirm-dialog" class="dialog-overlay hidden">
+            <div class="dialog-box">
+                <h3 id="dialog-title"></h3>
+                <p id="dialog-message"></p>
+                <div class="dialog-actions">
+                    <button class="btn btn-primary focusable" id="dialog-confirm" tabindex="0">تأكيد</button>
+                    <button class="btn btn-ghost focusable" id="dialog-cancel" tabindex="0">إلغاء</button>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /app -->
+
+    <!-- Scripts -->
+    <script src="js/constants.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/keyboard.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/videoInfo.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
